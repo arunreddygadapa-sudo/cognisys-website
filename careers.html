@@ -102,6 +102,11 @@
             background: rgba(255, 255, 255, 0.98); border-color: #4A3728;
             box-shadow: 0 0 0 4px rgba(74, 55, 40, 0.08);
         }
+        .job-modal-panel {
+            background: #ffffff;
+            border: 1px solid #EAE6E1;
+            box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.35);
+        }
     </style>
 </head>
 <body class="font-sans antialiased selection:bg-brand-brown selection:text-white">
@@ -182,104 +187,64 @@
             </div>
         </section>
 
-        <!-- 4. CURRENT OPENINGS -->
+        <!-- 4. CURRENT OPENINGS (LIVE SYNC FROM YOUR GOOGLE SHEET) -->
         <section id="openings" class="py-24 relative z-10 border-b border-white/60">
             <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="flex flex-col sm:flex-row justify-between items-end mb-12 gap-6">
+                <div class="flex flex-col sm:flex-row justify-between items-start sm:items-end mb-8 gap-6">
                     <div>
                         <h2 class="font-heading text-3xl font-bold text-brand-black mb-2">Current Open Positions</h2>
-                        <p class="text-brand-muted text-sm">Join our internal teams in Hyderabad or apply for our client/vendor deployment roles across India and the USA.</p>
+                        <p class="text-brand-muted text-sm">Click any requirement to view full Job Highlights, Job Description, Requirements, and open the Apply Form.</p>
                     </div>
-                    <div class="px-4 py-1.5 rounded-full ios-glass-card text-xs font-bold text-brand-brown">4 Active Openings</div>
+                    <div id="openingsCountBadge" class="px-4 py-1.5 rounded-full ios-glass-card text-xs font-bold text-brand-brown shrink-0">
+                        Loading Live Openings...
+                    </div>
                 </div>
 
-                <div class="space-y-6">
-                    <div class="ios-glass-card p-8 rounded-3xl flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
-                        <div>
-                            <span class="inline-block px-3 py-1 bg-white/80 text-brand-brown text-[0.65rem] font-bold rounded-full uppercase tracking-widest mb-3">Internship</span>
-                            <h3 class="text-xl font-bold text-brand-black mb-2">Mobile App Developer Intern</h3>
-                            <div class="flex flex-wrap items-center gap-4 text-xs font-semibold text-brand-muted mb-3">
-                                <span><i class="fa-solid fa-location-dot text-brand-copper mr-1"></i> Hyderabad / Remote</span>
-                                <span><i class="fa-solid fa-clock text-brand-copper mr-1"></i> Full-Time Intern</span>
-                            </div>
-                            <p class="text-sm text-brand-muted max-w-2xl">Cognisys Soft Services & IT Solutions is looking for motivated interns to join our product development team and contribute to live cross-platform mobile applications.</p>
-                        </div>
-                        <a href="#apply" class="shrink-0 bg-brand-black text-white px-6 py-3 text-xs font-bold uppercase tracking-widest rounded-full hover:bg-brand-brown transition-colors">Apply Now</a>
+                <!-- Live Search Bar -->
+                <div class="mb-8">
+                    <div class="relative">
+                        <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-brand-brown text-sm"></i>
+                        <input id="jobSearchInput" type="text" placeholder="Search by role, client, location, or skills..." class="w-full ios-input pl-11 pr-4 py-3.5 text-sm rounded-2xl outline-none">
                     </div>
+                </div>
 
-                    <div class="ios-glass-card p-8 rounded-3xl flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
-                        <div>
-                            <span class="inline-block px-3 py-1 bg-white/80 text-brand-brown text-[0.65rem] font-bold rounded-full uppercase tracking-widest mb-3">Engineering</span>
-                            <h3 class="text-xl font-bold text-brand-black mb-2">Senior Java Full Stack Developer</h3>
-                            <div class="flex flex-wrap items-center gap-4 text-xs font-semibold text-brand-muted mb-3">
-                                <span><i class="fa-solid fa-location-dot text-brand-copper mr-1"></i> Hyderabad, India</span>
-                                <span><i class="fa-solid fa-briefcase text-brand-copper mr-1"></i> 5-8 Years Exp</span>
-                            </div>
-                            <p class="text-sm text-brand-muted max-w-2xl">Seeking an experienced architect to lead enterprise-grade Spring Boot and React application deployments for our US and domestic clients.</p>
-                        </div>
-                        <a href="#apply" class="shrink-0 bg-brand-black text-white px-6 py-3 text-xs font-bold uppercase tracking-widest rounded-full hover:bg-brand-brown transition-colors">Apply Now</a>
-                    </div>
-
-                    <div class="ios-glass-card p-8 rounded-3xl flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
-                        <div>
-                            <span class="inline-block px-3 py-1 bg-white/80 text-brand-brown text-[0.65rem] font-bold rounded-full uppercase tracking-widest mb-3">Talent Acquisition & Bench Sales</span>
-                            <h3 class="text-xl font-bold text-brand-black mb-2">US & Domestic IT Recruiter</h3>
-                            <div class="flex flex-wrap items-center gap-4 text-xs font-semibold text-brand-muted mb-3">
-                                <span><i class="fa-solid fa-location-dot text-brand-copper mr-1"></i> Hyderabad (On-Site)</span>
-                                <span><i class="fa-solid fa-clock text-brand-copper mr-1"></i> Full-Time</span>
-                            </div>
-                            <p class="text-sm text-brand-muted max-w-2xl">Dynamic recruiters experienced in W2, C2C, 1099, and domestic C2H/permanent sourcing, executing 2-level candidate screening for client and prime vendor requirements.</p>
-                        </div>
-                        <a href="#apply" class="shrink-0 bg-brand-black text-white px-6 py-3 text-xs font-bold uppercase tracking-widest rounded-full hover:bg-brand-brown transition-colors">Apply Now</a>
-                    </div>
-
-                    <div class="ios-glass-card p-8 rounded-3xl flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
-                        <div>
-                            <span class="inline-block px-3 py-1 bg-white/80 text-brand-brown text-[0.65rem] font-bold rounded-full uppercase tracking-widest mb-3">Infrastructure</span>
-                            <h3 class="text-xl font-bold text-brand-black mb-2">Cloud & DevOps Engineer</h3>
-                            <div class="flex flex-wrap items-center gap-4 text-xs font-semibold text-brand-muted mb-3">
-                                <span><i class="fa-solid fa-location-dot text-brand-copper mr-1"></i> Remote (USA & India)</span>
-                                <span><i class="fa-solid fa-file-contract text-brand-copper mr-1"></i> Contract (W2/C2C/C2H)</span>
-                            </div>
-                            <p class="text-sm text-brand-muted max-w-2xl">Certified AWS/Azure specialist to automate CI/CD pipelines utilizing Docker and Kubernetes for zero-downtime infrastructure optimization.</p>
-                        </div>
-                        <a href="#apply" class="shrink-0 bg-brand-black text-white px-6 py-3 text-xs font-bold uppercase tracking-widest rounded-full hover:bg-brand-brown transition-colors">Apply Now</a>
+                <!-- Dynamic Job Cards Loaded from Google Sheet -->
+                <div id="jobsContainer" class="space-y-6">
+                    <div class="ios-glass-card p-10 rounded-3xl text-center">
+                        <i class="fa-solid fa-spinner fa-spin text-2xl text-brand-brown mb-3"></i>
+                        <p class="text-sm font-semibold text-brand-muted">Fetching latest open requirements...</p>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- 5. APPLICATION FORM -->
+        <!-- 5. GENERAL GOOGLE FORM APPLY CTA -->
         <section id="apply" class="py-24 ios-glass-section relative z-10">
             <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="ios-glass-card p-8 md:p-12 rounded-3xl">
-                    <h2 class="font-heading text-2xl sm:text-3xl font-bold text-brand-black mb-2">Submit Your Application</h2>
-                    <p class="text-brand-muted text-sm mb-8 border-b border-black/10 pb-4">Send us your profile to enter our 2-level screening pipeline for internal and client opportunities.</p>
-                    <form action="#" method="POST" class="space-y-5">
-                        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-                            <div><label class="block text-xs font-bold uppercase tracking-widest text-brand-black mb-2">Full Name *</label><input type="text" name="name" required class="w-full ios-input px-4 py-3 text-sm rounded-xl outline-none"></div>
-                            <div><label class="block text-xs font-bold uppercase tracking-widest text-brand-black mb-2">Email Address *</label><input type="email" name="email" required class="w-full ios-input px-4 py-3 text-sm rounded-xl outline-none"></div>
-                        </div>
-                        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-                            <div><label class="block text-xs font-bold uppercase tracking-widest text-brand-black mb-2">Phone Number *</label><input type="tel" name="phone" required class="w-full ios-input px-4 py-3 text-sm rounded-xl outline-none"></div>
-                            <div><label class="block text-xs font-bold uppercase tracking-widest text-brand-black mb-2">Target Role *</label><input type="text" name="role" required class="w-full ios-input px-4 py-3 text-sm rounded-xl outline-none" placeholder="e.g., Mobile App Developer Intern"></div>
-                        </div>
-                        <div><label class="block text-xs font-bold uppercase tracking-widest text-brand-black mb-2">Experience Summary</label><textarea name="summary" rows="4" class="w-full ios-input px-4 py-3 text-sm rounded-xl outline-none" placeholder="Tell us about your technical expertise..."></textarea></div>
-                        <div class="pt-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border-t border-black/10">
-                            <div class="flex items-center gap-3">
-                                <label for="resume-upload" class="cursor-pointer inline-flex items-center gap-2 bg-white/90 border border-black/15 px-4 py-2.5 rounded-xl text-xs font-bold text-brand-black hover:border-brand-brown transition-colors">
-                                    <i class="fa-solid fa-paperclip text-brand-copper"></i> Attach Resume (PDF)
-                                </label>
-                                <input id="resume-upload" type="file" accept=".pdf,.doc,.docx" class="hidden">
-                                <span class="text-xs text-brand-muted italic" id="file-name">No file chosen</span>
-                            </div>
-                            <button type="submit" class="w-full sm:w-auto bg-brand-black text-white px-8 py-3.5 font-bold text-xs uppercase tracking-widest rounded-xl hover:bg-brand-brown transition-colors shadow-lg">Submit Application</button>
-                        </div>
-                    </form>
+                <div class="ios-glass-card p-8 md:p-12 rounded-3xl text-center">
+                    <span class="text-xs font-bold uppercase tracking-widest text-brand-copper mb-3 block">2-Level Screening Pipeline</span>
+                    <h2 class="font-heading text-2xl sm:text-3xl font-bold text-brand-black mb-3">Submit Your Application</h2>
+                    <p class="text-brand-muted text-sm max-w-2xl mx-auto mb-8">Send us your profile through our official Google Form to enter our 2-level screening pipeline for internal and client opportunities across India and the USA.</p>
+                    <a id="generalApplyBtn" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-3 bg-brand-black text-white px-9 py-4 rounded-full text-xs font-bold uppercase tracking-widest hover:bg-brand-brown transition-colors shadow-lg">
+                        Apply Form <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                    </a>
                 </div>
             </div>
         </section>
     </main>
+
+    <!-- FULL JOB DETAILS MODAL -->
+    <div id="jobDetailModal" class="fixed inset-0 z-[100] hidden items-center justify-center bg-black/65 backdrop-blur-sm p-3 sm:p-6 overflow-y-auto">
+        <div class="job-modal-panel w-full max-w-3xl rounded-3xl overflow-hidden my-auto max-h-[92vh] flex flex-col">
+            <div class="flex items-center justify-between px-6 py-4 bg-brand-brownieWhite border-b border-brand-border shrink-0">
+                <span class="text-xs font-bold uppercase tracking-widest text-brand-brown">Job Details & Requirements</span>
+                <button id="closeModalBtn" aria-label="Close Job Details" class="w-9 h-9 rounded-full bg-white border border-brand-border text-brand-black hover:bg-brand-black hover:text-white flex items-center justify-center transition-colors cursor-pointer">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div id="modalBody" class="p-6 sm:p-8 overflow-y-auto space-y-6"></div>
+        </div>
+    </div>
 
     <!-- 6. MASTER FOOTER -->
     <footer class="bg-brand-black text-white pt-16 pb-12 border-t border-gray-900 relative z-20">
@@ -337,17 +302,367 @@
         </div>
     </footer>
 
+    <!-- LIVE GOOGLE SHEETS JOB SYNC + GOOGLE FORM APPLY INTEGRATION -->
     <script>
-        document.getElementById('resume-upload').addEventListener('change', function(e) {
-            if (e.target.files.length > 0) {
-                document.getElementById('file-name').textContent = e.target.files[0].name;
-                document.getElementById('file-name').classList.remove('italic', 'text-brand-muted');
-                document.getElementById('file-name').classList.add('font-semibold', 'text-brand-black');
+        // YOUR LIVE PUBLISHED GOOGLE SHEET CSV LINK (CONNECTED)
+        const GOOGLE_SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vRhhJIG0dVUM59uvxzMzfdSCxQ5a05akmixTU7BpBJI_I3nHh-i_10xJwSkIXnoDx9fcL7xWtqJAZ0l/pub?gid=0&single=true&output=csv";
+
+        // PASTE YOUR DEFAULT GOOGLE FORM LINK BELOW (used when Column X in the sheet is empty)
+        const DEFAULT_GOOGLE_FORM_URL = "PASTE_YOUR_GOOGLE_FORM_LINK_HERE";
+
+        let ACTIVE_JOBS = [];
+
+        function escapeHTML(str) {
+            if (!str) return '';
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+        }
+
+        function resolveLogoUrl(rawUrl) {
+            if (!rawUrl || !rawUrl.trim()) return 'IOGO.png';
+            const trimmed = rawUrl.trim();
+            const driveMatch = trimmed.match(/\/d\/([a-zA-Z0-9_-]+)/) || trimmed.match(/[?&]id=([a-zA-Z0-9_-]+)/);
+            if (trimmed.includes('drive.google.com') && driveMatch) {
+                return `https://drive.google.com/thumbnail?id=${driveMatch[1]}&sz=w200`;
             }
-        });
+            return trimmed;
+        }
+
+        function splitList(rawText) {
+            if (!rawText) return [];
+            return rawText
+                .split(/\r?\n|\|/)
+                .map(item => item.replace(/^[\s•\-\*]+/, '').trim())
+                .filter(Boolean);
+        }
+
+        function parseCSV(text) {
+            const rows = [];
+            let row = [];
+            let current = '';
+            let inQuotes = false;
+
+            for (let i = 0; i < text.length; i++) {
+                const char = text[i];
+                const nextChar = text[i + 1];
+
+                if (inQuotes) {
+                    if (char === '"' && nextChar === '"') {
+                        current += '"';
+                        i++;
+                    } else if (char === '"') {
+                        inQuotes = false;
+                    } else {
+                        current += char;
+                    }
+                } else {
+                    if (char === '"') {
+                        inQuotes = true;
+                    } else if (char === ',') {
+                        row.push(current.trim());
+                        current = '';
+                    } else if (char === '\r' && nextChar === '\n') {
+                        row.push(current.trim());
+                        rows.push(row);
+                        row = [];
+                        current = '';
+                        i++;
+                    } else if (char === '\n' || char === '\r') {
+                        row.push(current.trim());
+                        rows.push(row);
+                        row = [];
+                        current = '';
+                    } else {
+                        current += char;
+                    }
+                }
+            }
+            if (current.length > 0 || row.length > 0) {
+                row.push(current.trim());
+                rows.push(row);
+            }
+            return rows;
+        }
+
+        function mapSheetRowsToJobs(rows) {
+            if (!rows || rows.length < 2) return [];
+            const headers = rows[0].map(h => h.toLowerCase().replace(/[^a-z0-9]/g, ''));
+
+            const getVal = (row, aliases) => {
+                for (const key of aliases) {
+                    const idx = headers.indexOf(key);
+                    if (idx !== -1 && row[idx] !== undefined && row[idx] !== '') {
+                        return row[idx];
+                    }
+                }
+                return '';
+            };
+
+            return rows.slice(1).map(row => {
+                const status = getVal(row, ['status']) || 'Open';
+                const title = getVal(row, ['jobheadline', 'jobtitle', 'headline', 'title']);
+                if (!title) return null;
+
+                const normalizedStatus = status.toLowerCase().trim();
+                if (['closed', 'close', 'filled', 'inactive', 'hold', 'no'].includes(normalizedStatus)) {
+                    return null;
+                }
+
+                const clientName = getVal(row, ['clientname', 'company', 'companyname', 'client']) || 'Cognisys Soft Services & IT Solutions';
+                const customForm = getVal(row, ['googleformlink', 'applyform', 'applylink', 'googleform', 'applyurl']);
+                const fallbackForm = DEFAULT_GOOGLE_FORM_URL && !DEFAULT_GOOGLE_FORM_URL.includes('PASTE_YOUR_GOOGLE_FORM_LINK_HERE')
+                    ? DEFAULT_GOOGLE_FORM_URL
+                    : 'index.html#contact';
+
+                return {
+                    status,
+                    title,
+                    clientName,
+                    postedBy: getVal(row, ['postedby']) || `Posted by ${clientName}`,
+                    clientLogo: resolveLogoUrl(getVal(row, ['clientlogo', 'clientlogourl', 'logo', 'logourl'])),
+                    experience: getVal(row, ['experience', 'exp']),
+                    salary: getVal(row, ['salary', 'ctc', 'package']),
+                    location: getVal(row, ['location', 'city']),
+                    postedDate: getVal(row, ['posteddate', 'posted', 'date']),
+                    openings: getVal(row, ['openings', 'vacancies', 'positions']),
+                    highlights: splitList(getVal(row, ['jobhighlights', 'highlights'])),
+                    process: getVal(row, ['process']),
+                    description: getVal(row, ['jobdescription', 'description']),
+                    requirements: splitList(getVal(row, ['jobrequirements', 'requirements'])),
+                    benefits: splitList(getVal(row, ['salarybenefits', 'salaryandbenefits', 'benefits'])),
+                    hrContact: getVal(row, ['contacthr', 'hrname', 'hrcontact']),
+                    hrPhone: getVal(row, ['hrmobile', 'mobile', 'phone', 'hrphone']),
+                    role: getVal(row, ['role']),
+                    industryType: getVal(row, ['industrytype', 'industry']),
+                    department: getVal(row, ['department']),
+                    employmentType: getVal(row, ['employmenttype', 'type']),
+                    roleCategory: getVal(row, ['rolecategory', 'category']),
+                    education: getVal(row, ['education', 'qualification']),
+                    applyUrl: customForm || fallbackForm
+                };
+            }).filter(Boolean);
+        }
+
+        function openJobModal(jobIndex) {
+            const job = ACTIVE_JOBS[jobIndex];
+            if (!job) return;
+
+            const highlightsHTML = job.highlights.map(item => `<li class="flex items-start gap-2.5"><span class="text-brand-brown font-bold mt-0.5">&bull;</span><span>${escapeHTML(item)}</span></li>`).join('');
+            const reqHTML = job.requirements.map(item => `<li class="flex items-start gap-2.5"><span class="text-brand-brown font-bold mt-0.5">&bull;</span><span>${escapeHTML(item)}</span></li>`).join('');
+            const benefitsHTML = job.benefits.map(item => `<li class="flex items-start gap-2.5"><span class="text-brand-copper font-bold mt-0.5">&bull;</span><span>${escapeHTML(item)}</span></li>`).join('');
+
+            document.getElementById('modalBody').innerHTML = `
+                <div class="bg-brand-brownieWhite border border-brand-border rounded-2xl p-6">
+                    <div class="flex items-start justify-between gap-4 mb-4">
+                        <div>
+                            <h3 class="font-heading text-xl sm:text-2xl font-extrabold text-brand-black leading-snug">${escapeHTML(job.title)}</h3>
+                            <p class="text-sm font-bold text-brand-brown mt-1">${escapeHTML(job.clientName)}</p>
+                            <p class="text-xs text-brand-muted mt-0.5">${escapeHTML(job.postedBy)}</p>
+                        </div>
+                        <div class="h-14 w-14 rounded-xl bg-white p-1.5 border border-brand-border shadow-sm flex items-center justify-center shrink-0 overflow-hidden">
+                            <img src="${escapeHTML(job.clientLogo)}" alt="${escapeHTML(job.clientName)} Logo" class="max-h-full max-w-full object-contain" onerror="this.onerror=null; this.src='IOGO.png';">
+                        </div>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-x-6 gap-y-2 text-xs sm:text-sm text-brand-muted mb-5">
+                        ${job.experience ? `<span><i class="fa-solid fa-briefcase text-brand-copper mr-1.5"></i> ${escapeHTML(job.experience)}</span>` : ''}
+                        ${job.salary ? `<span><i class="fa-solid fa-indian-rupee-sign text-brand-copper mr-1.5"></i> ${escapeHTML(job.salary)}</span>` : ''}
+                        ${job.location ? `<span><i class="fa-solid fa-location-dot text-brand-copper mr-1.5"></i> ${escapeHTML(job.location)}</span>` : ''}
+                    </div>
+
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-4 border-t border-brand-border">
+                        <div class="flex flex-wrap items-center gap-4 text-xs text-brand-muted">
+                            ${job.postedDate ? `<span>Posted: <strong class="text-brand-black">${escapeHTML(job.postedDate)}</strong></span>` : ''}
+                            ${job.openings ? `<span>Openings: <strong class="text-brand-black">${escapeHTML(job.openings)}</strong></span>` : ''}
+                        </div>
+                        <a href="${escapeHTML(job.applyUrl)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 bg-brand-black text-white px-7 py-3 rounded-full text-xs font-bold uppercase tracking-widest hover:bg-brand-brown transition-colors shadow-md">
+                            Apply Form <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                        </a>
+                    </div>
+                </div>
+
+                ${highlightsHTML ? `
+                <div class="bg-[#F8F6F3] border border-brand-border rounded-2xl p-6">
+                    <h4 class="font-heading text-base font-bold text-brand-black mb-3">Job highlights</h4>
+                    <ul class="space-y-2 text-sm text-brand-muted leading-relaxed">${highlightsHTML}</ul>
+                </div>` : ''}
+
+                <div class="space-y-5 px-1">
+                    <div>
+                        <h4 class="font-heading text-base font-bold text-brand-black mb-2">Job description</h4>
+                        ${job.process ? `<p class="text-sm text-brand-black mb-2"><strong>Process:</strong> ${escapeHTML(job.process)}</p>` : ''}
+                        <p class="text-sm text-brand-muted leading-relaxed whitespace-pre-line">${escapeHTML(job.description)}</p>
+                    </div>
+
+                    ${reqHTML ? `
+                    <div>
+                        <h5 class="text-sm font-bold text-brand-black mb-2">Job Requirements</h5>
+                        <ul class="space-y-2 text-sm text-brand-muted leading-relaxed">${reqHTML}</ul>
+                    </div>` : ''}
+
+                    ${benefitsHTML ? `
+                    <div>
+                        <h5 class="text-sm font-bold text-brand-black mb-2">Salary & Benefits</h5>
+                        <ul class="space-y-2 text-sm text-brand-muted leading-relaxed">${benefitsHTML}</ul>
+                    </div>` : ''}
+
+                    ${(job.hrContact || job.hrPhone) ? `
+                    <div class="pt-3 border-t border-brand-border text-sm text-brand-muted space-y-1">
+                        <p class="text-xs font-bold uppercase tracking-widest text-brand-brown">Interested Candidates</p>
+                        ${job.hrContact ? `<p><strong class="text-brand-black">Contact HR:</strong> ${escapeHTML(job.hrContact)}</p>` : ''}
+                        ${job.hrPhone ? `<p><strong class="text-brand-black">Mobile:</strong> ${escapeHTML(job.hrPhone)}</p>` : ''}
+                    </div>` : ''}
+
+                    <div class="pt-4 border-t border-brand-border grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+                        ${job.role ? `<div><span class="font-bold text-brand-black">Role:</span> <span class="text-brand-muted">${escapeHTML(job.role)}</span></div>` : ''}
+                        ${job.industryType ? `<div><span class="font-bold text-brand-black">Industry Type:</span> <span class="text-brand-muted">${escapeHTML(job.industryType)}</span></div>` : ''}
+                        ${job.department ? `<div><span class="font-bold text-brand-black">Department:</span> <span class="text-brand-muted">${escapeHTML(job.department)}</span></div>` : ''}
+                        ${job.employmentType ? `<div><span class="font-bold text-brand-black">Employment Type:</span> <span class="text-brand-muted">${escapeHTML(job.employmentType)}</span></div>` : ''}
+                        ${job.roleCategory ? `<div><span class="font-bold text-brand-black">Role Category:</span> <span class="text-brand-muted">${escapeHTML(job.roleCategory)}</span></div>` : ''}
+                        ${job.education ? `<div><span class="font-bold text-brand-black">Education:</span> <span class="text-brand-muted">${escapeHTML(job.education)}</span></div>` : ''}
+                    </div>
+                </div>
+
+                <div class="pt-4 border-t border-brand-border flex flex-col sm:flex-row items-center justify-between gap-4">
+                    <p class="text-xs text-brand-muted">Clicking <strong>Apply Form</strong> opens the application form automatically.</p>
+                    <a href="${escapeHTML(job.applyUrl)}" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-brand-black text-white px-8 py-3.5 rounded-full text-xs font-bold uppercase tracking-widest hover:bg-brand-brown transition-colors shadow-lg">
+                        Apply Form <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                    </a>
+                </div>
+            `;
+
+            const modal = document.getElementById('jobDetailModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeJobModal() {
+            const modal = document.getElementById('jobDetailModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.body.style.overflow = '';
+        }
+
+        function renderJobCards(jobsToRender) {
+            const container = document.getElementById('jobsContainer');
+            const countBadge = document.getElementById('openingsCountBadge');
+
+            countBadge.textContent = `${jobsToRender.length} Active ${jobsToRender.length === 1 ? 'Opening' : 'Openings'}`;
+
+            if (jobsToRender.length === 0) {
+                container.innerHTML = `
+                    <div class="ios-glass-card p-10 rounded-3xl text-center">
+                        <p class="text-brand-black font-bold mb-2">No matching open positions found.</p>
+                        <p class="text-sm text-brand-muted">Try clearing your search or submit your profile via the Apply Form below.</p>
+                    </div>`;
+                return;
+            }
+
+            container.innerHTML = jobsToRender.map(job => {
+                const realIdx = ACTIVE_JOBS.indexOf(job);
+                return `
+                    <div class="ios-glass-card p-7 sm:p-8 rounded-3xl flex flex-col gap-5">
+                        <div class="flex flex-col md:flex-row justify-between items-start gap-5">
+                            <div class="flex-1 w-full">
+                                <div class="flex items-start justify-between gap-4 mb-3">
+                                    <div>
+                                        <h3 onclick="openJobModal(${realIdx})" class="text-xl sm:text-2xl font-heading font-bold text-brand-black hover:text-brand-brown cursor-pointer transition-colors leading-snug">
+                                            ${escapeHTML(job.title)}
+                                        </h3>
+                                        <p class="text-xs sm:text-sm font-bold text-brand-brown mt-1">${escapeHTML(job.clientName)}</p>
+                                    </div>
+                                    <div class="h-12 w-12 rounded-xl bg-white p-1.5 border border-brand-border shadow-sm flex items-center justify-center shrink-0 overflow-hidden">
+                                        <img src="${escapeHTML(job.clientLogo)}" alt="${escapeHTML(job.clientName)}" class="max-h-full max-w-full object-contain" onerror="this.onerror=null; this.src='IOGO.png';">
+                                    </div>
+                                </div>
+
+                                <div class="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs sm:text-sm font-semibold text-brand-muted mb-3">
+                                    ${job.experience ? `<span><i class="fa-solid fa-briefcase text-brand-copper mr-1.5"></i>${escapeHTML(job.experience)}</span>` : ''}
+                                    ${job.salary ? `<span><i class="fa-solid fa-indian-rupee-sign text-brand-copper mr-1.5"></i>${escapeHTML(job.salary)}</span>` : ''}
+                                    ${job.location ? `<span><i class="fa-solid fa-location-dot text-brand-copper mr-1.5"></i>${escapeHTML(job.location)}</span>` : ''}
+                                </div>
+
+                                <p class="text-sm text-brand-muted leading-relaxed line-clamp-2 max-w-3xl mb-4">
+                                    ${escapeHTML(job.description)}
+                                </p>
+
+                                <div class="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-black/10">
+                                    <div class="flex flex-wrap items-center gap-4 text-xs text-brand-muted font-medium">
+                                        ${job.postedDate ? `<span>Posted: <strong class="text-brand-black">${escapeHTML(job.postedDate)}</strong></span>` : ''}
+                                        ${job.openings ? `<span>Openings: <strong class="text-brand-black">${escapeHTML(job.openings)}</strong></span>` : ''}
+                                    </div>
+                                    <div class="flex items-center gap-3 w-full sm:w-auto">
+                                        <button onclick="openJobModal(${realIdx})" class="flex-1 sm:flex-none text-center bg-white/90 border border-brand-border text-brand-black px-6 py-2.5 text-xs font-bold uppercase tracking-widest rounded-full hover:border-brand-brown hover:bg-brand-brownieWhite transition-colors cursor-pointer">
+                                            View Details
+                                        </button>
+                                        <a href="${escapeHTML(job.applyUrl)}" target="_blank" rel="noopener noreferrer" class="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 bg-brand-black text-white px-6 py-2.5 text-xs font-bold uppercase tracking-widest rounded-full hover:bg-brand-brown transition-colors shadow-md">
+                                            Apply Form <i class="fa-solid fa-arrow-up-right-from-square text-[0.65rem]"></i>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        async function loadJobsFromGoogleSheet() {
+            try {
+                const separator = GOOGLE_SHEET_CSV_URL.includes('?') ? '&' : '?';
+                const response = await fetch(`${GOOGLE_SHEET_CSV_URL}${separator}t=${Date.now()}`);
+                if (!response.ok) throw new Error('Failed to load sheet');
+                const csvText = await response.text();
+                const parsedRows = parseCSV(csvText);
+                ACTIVE_JOBS = mapSheetRowsToJobs(parsedRows);
+                renderJobCards(ACTIVE_JOBS);
+            } catch (err) {
+                console.error('Error loading Google Sheet jobs:', err);
+                document.getElementById('openingsCountBadge').textContent = 'Sync Error';
+                document.getElementById('jobsContainer').innerHTML = `
+                    <div class="ios-glass-card p-10 rounded-3xl text-center">
+                        <p class="text-brand-black font-bold mb-2">Unable to load live requirements right now.</p>
+                        <p class="text-sm text-brand-muted">Verify that your Google Sheet is published as CSV and accessible publicly.</p>
+                    </div>`;
+            }
+        }
+
         document.addEventListener('DOMContentLoaded', () => {
             const vid5 = document.getElementById('bg-video-5');
-            if(vid5) vid5.play().catch(() => {});
+            if (vid5) vid5.play().catch(() => {});
+
+            const generalBtn = document.getElementById('generalApplyBtn');
+            if (generalBtn) {
+                generalBtn.href = DEFAULT_GOOGLE_FORM_URL && !DEFAULT_GOOGLE_FORM_URL.includes('PASTE_YOUR_GOOGLE_FORM_LINK_HERE')
+                    ? DEFAULT_GOOGLE_FORM_URL
+                    : 'index.html#contact';
+            }
+
+            loadJobsFromGoogleSheet();
+
+            document.getElementById('jobSearchInput').addEventListener('input', (e) => {
+                const q = e.target.value.toLowerCase().trim();
+                if (!q) {
+                    renderJobCards(ACTIVE_JOBS);
+                    return;
+                }
+                const filtered = ACTIVE_JOBS.filter(j =>
+                    `${j.title} ${j.clientName} ${j.location} ${j.description} ${j.role}`.toLowerCase().includes(q)
+                );
+                renderJobCards(filtered);
+            });
+
+            document.getElementById('closeModalBtn').addEventListener('click', closeJobModal);
+            document.getElementById('jobDetailModal').addEventListener('click', (e) => {
+                if (e.target.id === 'jobDetailModal') closeJobModal();
+            });
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') closeJobModal();
+            });
         });
     </script>
 </body>
