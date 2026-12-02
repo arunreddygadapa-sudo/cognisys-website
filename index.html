@@ -17,13 +17,13 @@
     <meta property="og:description" content="Ingenious IT solutions, 2-level screened staffing augmentation, client empanelment, and sub-vendorship across India and the USA.">
     <meta property="og:url" content="https://www.cognisysitsolutions.in/">
     <meta property="og:type" content="website">
-    <meta property="og:image" content="https://www.cognisysitsolutions.in/IOGO.png">
+    <meta property="og:image" content="https://www.cognisysitsolutions.in/logo.png">
 
-    <!-- Favicon for Google Search & Browser Tabs -->
-    <link rel="icon" type="image/png" sizes="32x32" href="https://www.cognisysitsolutions.in/IOGO.png">
-    <link rel="icon" type="image/png" sizes="192x192" href="https://www.cognisysitsolutions.in/IOGO.png">
-    <link rel="apple-touch-icon" sizes="180x180" href="https://www.cognisysitsolutions.in/IOGO.png">
-    <link rel="shortcut icon" href="IOGO.png">
+    <!-- Favicon for Google Search & Browser Tabs (48px+ Google Standard using live logo.png) -->
+    <link rel="icon" type="image/png" sizes="48x48" href="https://www.cognisysitsolutions.in/logo.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="https://www.cognisysitsolutions.in/logo.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="https://www.cognisysitsolutions.in/logo.png">
+    <link rel="shortcut icon" href="https://www.cognisysitsolutions.in/logo.png">
 
     <!-- Google Sitelinks & Brand Schema -->
     <script type="application/ld+json">
@@ -36,6 +36,7 @@
           "url": "https://www.cognisysitsolutions.in/",
           "name": "Cognisys IT Solutions",
           "alternateName": ["Cognisys Soft Services & IT Solutions", "Cognisys"],
+          "description": "Cognisys IT Solutions provides Custom Software Engineering, 2-Level Screened Domestic & USA IT Staffing, Client Empanelment, and Sub-Vendorship Solutions.",
           "publisher": { "@id": "https://www.cognisysitsolutions.in/#organization" }
         },
         {
@@ -46,19 +47,45 @@
           "url": "https://www.cognisysitsolutions.in/",
           "logo": {
             "@type": "ImageObject",
-            "url": "https://www.cognisysitsolutions.in/IOGO.png",
+            "@id": "https://www.cognisysitsolutions.in/#logo",
+            "url": "https://www.cognisysitsolutions.in/logo.png",
+            "contentUrl": "https://www.cognisysitsolutions.in/logo.png",
             "width": 512,
-            "height": 512
+            "height": 512,
+            "caption": "Cognisys IT Solutions"
           },
-          "contactPoint": {
-            "@type": "ContactPoint",
-            "telephone": "+91-9885550735",
-            "contactType": "customer service",
-            "email": "info@cognisysitsolutions.in",
-            "areaServed": ["IN", "US"],
-            "availableLanguage": ["English"]
-          },
+          "image": { "@id": "https://www.cognisysitsolutions.in/#logo" },
+          "contactPoint": [
+            {
+              "@type": "ContactPoint",
+              "telephone": "+91-40-35766548",
+              "contactType": "customer service",
+              "email": "info@cognisysitsolutions.in",
+              "areaServed": ["IN", "US"],
+              "availableLanguage": ["English"]
+            },
+            {
+              "@type": "ContactPoint",
+              "telephone": "+91-9885550735",
+              "contactType": "sales",
+              "email": "info@cognisysitsolutions.in",
+              "areaServed": ["IN", "US"],
+              "availableLanguage": ["English"]
+            }
+          ],
           "sameAs": ["https://www.linkedin.com/company/cognisys-soft-services"]
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://www.cognisysitsolutions.in/#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Cognisys IT Solutions",
+              "item": "https://www.cognisysitsolutions.in/"
+            }
+          ]
         },
         {
           "@type": "ItemList",
@@ -91,6 +118,20 @@
               "name": "Careers",
               "description": "Explore open engineering, recruitment, and internship opportunities at Cognisys IT Solutions.",
               "url": "https://www.cognisysitsolutions.in/careers.html"
+            },
+            {
+              "@type": "SiteNavigationElement",
+              "position": 5,
+              "name": "Contact Us",
+              "description": "Contact Cognisys IT Solutions for client vendorship, corporate empanelment, sub-vendorship, or staffing inquiries.",
+              "url": "https://www.cognisysitsolutions.in/#contact"
+            },
+            {
+              "@type": "SiteNavigationElement",
+              "position": 6,
+              "name": "Vendorship & Empanelment",
+              "description": "Partner with Cognisys for 2-level screened candidate delivery, direct empanelment, and sub-vendorship across India and the USA.",
+              "url": "https://www.cognisysitsolutions.in/#vendorship"
             }
           ]
         }
@@ -181,7 +222,7 @@
             
             <!-- Brand Logo -->
             <a href="index.html" class="flex items-center gap-3.5 group shrink-0">
-                <img src="IOGO.png" alt="Cognisys IT Solutions" class="h-12 w-auto object-contain transition-transform duration-300 group-hover:scale-105" onerror="this.onerror=null; this.src='logo.png';">
+                <img src="logo.png" alt="Cognisys IT Solutions" class="h-12 w-auto object-contain transition-transform duration-300 group-hover:scale-105" onerror="this.onerror=null; this.src='IOGO.png';">
                 <div class="flex flex-col">
                     <span class="font-heading font-extrabold text-xl tracking-tight text-brand-black leading-none">COGNISYS</span>
                     <span class="text-[0.6rem] font-bold uppercase tracking-[0.18em] text-brand-brown mt-1">Soft Services & IT Solutions</span>
@@ -547,7 +588,7 @@
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 mb-14">
                 <div class="lg:col-span-3">
                     <a href="index.html" class="flex items-center gap-3.5 mb-6">
-                        <img src="IOGO.png" alt="Cognisys IT Solutions" class="h-14 w-auto object-contain" onerror="this.onerror=null; this.src='logo.png';">
+                        <img src="logo.png" alt="Cognisys IT Solutions" class="h-14 w-auto object-contain" onerror="this.onerror=null; this.src='IOGO.png';">
                         <div class="flex flex-col">
                             <span class="font-heading font-extrabold text-xl tracking-tight text-white leading-none">COGNISYS</span>
                             <span class="text-[0.6rem] font-bold uppercase tracking-[0.2em] text-gray-400 mt-1">Soft Services & IT Solutions</span>
@@ -561,6 +602,7 @@
                         <li><a href="about.html" class="hover:text-white transition-colors">Who We Are</a></li>
                         <li><a href="innovations.html" class="hover:text-white transition-colors">In-House Products</a></li>
                         <li><a href="careers.html" class="hover:text-white transition-colors font-bold text-white">Careers / Hiring</a></li>
+                        <li><a href="#contact" class="hover:text-white transition-colors">Contact Us</a></li>
                     </ul>
                 </div>
                 <div class="lg:col-span-3">
